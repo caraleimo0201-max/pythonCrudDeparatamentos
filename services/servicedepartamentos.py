@@ -38,7 +38,7 @@ class ServiceDepartamentos:
         cursor = self.conexion.cursor()
         cursor.execute(sql, (iddepartamento, ))
         #leemos la primera y unica fila
-        row = cursor.fetchall()
+        row = cursor.fetchone()
         #debemos transformar nuestro row  a model (departamento)
         model = Departamento()
         model.numero = row[0]

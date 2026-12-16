@@ -4,6 +4,7 @@ service = ServiceDepartamentos()
 print("1.- Insertar departamento")
 print("2.- Eliminar departamento")
 print("3.- Modificar departamento")
+print("4.- Buscar departamento")
 print("Seleccione una opcion")
 opcion = int(input())
 if (opcion == 1):
@@ -23,6 +24,11 @@ elif (opcion ==3):
    loc = input("Nueva localidad: ")
    respuesta = service.updateDepartamento(id, nom, loc)
    print(f"Departamentos modificados: {respuesta}")
+
+elif (opcion == 4):
+     id = int(input("Id del departamento a buscar: "))
+     departamento = service.buscarDepartamento(id)
+     print(f"{departamento.numero} - {departamento.nombre} - {departamento.localidad}")
 print("Fin del prgarama")
 
 
