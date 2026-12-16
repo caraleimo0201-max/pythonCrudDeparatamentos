@@ -48,4 +48,22 @@ class ServiceDepartamentos:
         cursor.close()
         return model
 
+    def getDepartamentos(self):
+        sql = "select * from DEPT"
+        cursor = self.conexion.cursor()
+        cursor = cursor.execute(sql)
+        lista = []
+        for row in cursor:
+            model = Departamento()
+            model.numero = row[0]
+            model.nombre = row[1]
+            model.localidad = row[2]
+            lista.append(model)
+        cursor.close()
+        return lista
+
+
+
+        
+
 
