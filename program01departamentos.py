@@ -5,6 +5,7 @@ print("1.- Insertar departamento")
 print("2.- Eliminar departamento")
 print("3.- Modificar departamento")
 print("4.- Buscar departamento")
+print("5.- Todos los departamentos")
 print("Seleccione una opcion")
 opcion = int(input())
 if (opcion == 1):
@@ -29,6 +30,11 @@ elif (opcion == 4):
      id = int(input("Id del departamento a buscar: "))
      departamento = service.buscarDepartamento(id)
      print(f"{departamento.numero} - {departamento.nombre} - {departamento.localidad}")
+
+elif (opcion == 5):
+    lista = service.getDepartamentos()
+    for dept in lista:
+        print(F"{dept.numero} - {dept.nombre} - {dept.localidad}")
 print("Fin del prgarama")
 
 
